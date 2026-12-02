@@ -162,6 +162,8 @@ function Spy3:CreateMainWindow()
 	frame:SetHeight(Spy3.RowHeight)
 	frame:SetWidth(Spy3.WindowWidth)
 	frame:SetMovable(true)
+	-- Spy3DB holds the position. The layout cache restores a rounded center, which drifts each login.
+	frame:SetDontSavePosition(true)
 	frame:SetClampedToScreen(true)
 	frame:SetScript("OnHide", function(self)
 		if InCombatLockdown() then
